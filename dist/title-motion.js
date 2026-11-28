@@ -82,7 +82,7 @@
       const dx = x - cx, dy = y - cy;
       const influence = Math.exp(-(dx * dx + dy * dy) / (radius * radius));
       const wave = Math.sin(Math.sqrt(dx * dx + dy * dy) * .095 - time * .006);
-      const shiftX = influence * strength * (vx * .18 + wave * 3);
+      const shiftX = Math.max(-1, Math.min(1, influence * strength * (vx * .18 + wave * 3)));
       const shiftY = influence * strength * (vy * .18 + wave * 5);
       ctx.drawImage(source, x / width * source.naturalWidth, y / height * source.naturalHeight,
         w / width * source.naturalWidth, h / height * source.naturalHeight,
