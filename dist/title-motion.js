@@ -65,8 +65,8 @@
   function geometry() {
     rect = source.getBoundingClientRect(); width = rect.width; height = rect.height;
     dpr = Math.min(devicePixelRatio || 1, 2);
-    layer.style.left = `${source.offsetLeft - pad}px`;
-    layer.style.top = `${source.offsetTop - pad}px`;
+    layer.style.position = 'fixed'; layer.style.left = `${rect.left - pad}px`;
+    layer.style.top = `${rect.top - pad}px`;
     layer.style.width = `${width + pad * 2}px`; layer.style.height = `${height + pad * 2}px`;
     layer.width = Math.ceil((width + pad * 2) * dpr); layer.height = Math.ceil((height + pad * 2) * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); paint(0);
@@ -111,7 +111,7 @@
     active = over;
     source.classList.toggle('motion-active', active);
     layer.classList.toggle('is-pink',active);
-    if (active && source.complete && source.naturalWidth) { source.style.opacity = ''; layer.style.opacity = '0'; }
+    if (active && source.complete && source.naturalWidth) { source.style.opacity = '0'; layer.style.opacity = '1'; }
     if (!frame) frame = requestAnimationFrame(animate);
   }, {passive: true});
   function leave() { active = false; pointerInside = false; lastMove = 0; source.classList.remove('motion-active'); layer.classList.remove('is-pink'); }
