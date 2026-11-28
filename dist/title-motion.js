@@ -111,7 +111,7 @@
     active = over;
     source.classList.toggle('motion-active', active);
     layer.classList.toggle('is-pink',active);
-    if (active && source.complete && source.naturalWidth) { source.style.opacity = '0'; layer.style.opacity = '1'; }
+    if (active && source.complete && source.naturalWidth) { source.style.opacity = ''; layer.style.opacity = '0'; }
     if (!frame) frame = requestAnimationFrame(animate);
   }, {passive: true});
   function leave() { active = false; pointerInside = false; lastMove = 0; source.classList.remove('motion-active'); layer.classList.remove('is-pink'); }
