@@ -40,7 +40,6 @@
       sheen.addColorStop(.44,'#00DF88');sheen.addColorStop(.54,'#b7ffe3');
       sheen.addColorStop(.64,'#00DF88');sheen.addColorStop(1,'#00b970');
       trailCtx.fillStyle=sheen;trailCtx.fillRect(0,0,innerWidth,innerHeight);
-      // Broad moving highlights suggest the folds visible in Eden's reference.
       trailCtx.globalAlpha=.18;
       for(let i=3;i<chain.length;i+=5) {
         const point=chain[i],r=ribbonRadius*1.25;
@@ -69,25 +68,12 @@
     layer.style.top = `${rect.top - pad}px`;
     layer.style.width = `${width + pad * 2}px`; layer.style.height = `${height + pad * 2}px`;
     layer.width = Math.ceil((width + pad * 2) * dpr); layer.height = Math.ceil((height + pad * 2) * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); paint(0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); paint();
   }
-  function paint(time) {
+  function paint() {
     ctx.clearRect(0, 0, width + pad * 2, height + pad * 2);
-    if (strength < .01) { ctx.drawImage(source, pad, pad, width, height); return; }
-    const cx = px - rect.left, cy = py - rect.top;
-    // Sample original pixels in narrow tiles: the original lettering and color stay intact.
-    const step = 3, radius = Math.max(38, width * .16);
-    for (let y = 0; y < height; y += step) for (let x = 0; x < width; x += step) {
-      const w = Math.min(step, width - x), h = Math.min(step, height - y);
-      const dx = x - cx, dy = y - cy;
-      const influence = Math.exp(-(dx * dx + dy * dy) / (radius * radius));
-      const wave = Math.sin(Math.sqrt(dx * dx + dy * dy) * .095 - time * .006);
-      const shiftX = Math.max(-1, Math.min(1, influence * strength * (vx * .18 + wave * 3)));
-      const shiftY = Math.max(-1, Math.min(1, influence * strength * (vy * .18 + wave * 5)));
-      ctx.drawImage(source, x / width * source.naturalWidth, y / height * source.naturalHeight,
-        w / width * source.naturalWidth, h / height * source.naturalHeight,
-        pad + x + shiftX, pad + y + shiftY, w + .3, h + .3);
-    }
+    // Keep the lettering fixed; the color reveal and cursor trail carry the hover animation.
+    ctx.drawImage(source, pad, pad, width, height);
   }
   function animate(time) {
     const dt = Math.min((time - (lastTime || time)) / 16.67, 3); lastTime = time;
@@ -96,7 +82,7 @@
     vx *= Math.pow(.86, dt); vy *= Math.pow(.86, dt);
     strength += ((active ? 1 : 0) - strength) * (1 - Math.pow(.85, dt));
     if(!useFluid)paintTrail(time,dt);
-    if(source.complete && source.naturalWidth)paint(time);
+    if(source.complete && source.naturalWidth)paint();
     if (active || strength > .01 || (!useFluid && (ribbonRadius > .15 || (pointerInside && time-lastMove<650)))) frame = requestAnimationFrame(animate);
     else { frame = 0; lastTime = 0; layer.style.opacity = '0'; source.style.opacity = ''; }
   }
